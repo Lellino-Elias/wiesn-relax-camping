@@ -1,0 +1,468 @@
+/* Wiesn-Relax-Camping · Startseite (Entwurf von Lellino) */
+@font-face{font-family:'Mona Sans';src:url(fonts/mona-sans.woff2) format('woff2');font-weight:400 800;font-stretch:75% 120%;font-style:normal;font-display:swap}
+:root{
+  --rinde:#2E2218;--borke:#5E5042;--zelt:#F8F1E2;--papier:#FFFCF5;--salbei:#E4EBD2;--wiesn:#47702D;--dotter:#F7C948;--marille:#F39C3D;--abendrot:#B9481B;
+  --rand:clamp(18px,4vw,56px);--kopf:76px;--linie:rgba(46,34,24,.16);
+  --abstand:clamp(64px,8.5vw,136px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--kopf) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Mona Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-stretch:100%;font-size:clamp(1.0625rem,.99rem + .3vw,1.25rem);line-height:1.55;color:var(--rinde);background:var(--zelt);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+p{margin:0 0 1em}
+a{color:inherit}
+h1,h2,h3{margin:0;font-stretch:120%;letter-spacing:-.022em;text-wrap:balance}
+ul{margin:0;padding:0;list-style:none}
+figure{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--abendrot);outline-offset:3px;border-radius:6px}
+.unsichtbar{position:absolute}
+.sprung{position:absolute;left:12px;top:-80px;z-index:100;background:var(--rinde);color:var(--zelt);padding:12px 18px;border-radius:10px}
+.sprung:focus{top:12px}
+.innen{width:min(100% - 2*var(--rand),1240px);margin-inline:auto}
+
+/* ---------- Typografie: drei Lautstärken ---------- */
+.kennzeile{font-stretch:82%;font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:1.0625rem;line-height:1.3;color:var(--wiesn);margin:0 0 1.1em}
+.laut{font-size:clamp(2.05rem,1.25rem + 3.5vw,4.5rem);line-height:1;font-weight:800}
+.mittel{font-size:clamp(1.7rem,1.2rem + 1.75vw,2.75rem);line-height:1.1;font-weight:700}
+.leicht{font-weight:400}
+.laut{margin-bottom:.45em}
+h3{font-size:clamp(1.3rem,1.15rem + .5vw,1.6rem);line-height:1.15;font-weight:700}
+.gross{font-size:1.12em;line-height:1.5}
+.zahl{font-stretch:120%;font-weight:800;letter-spacing:-.03em;font-size:clamp(3.5rem,2rem + 5.2vw,7rem);line-height:.9;margin:0}
+.klein-text{font-size:1rem;color:var(--borke);line-height:1.5}
+.klein-text a{color:var(--rinde);display:inline-block;padding-block:11px;white-space:nowrap}
+
+/* ---------- Knöpfe ---------- */
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:54px;padding:.7em 1.5em;border:0;border-radius:999px;background:var(--marille);color:var(--rinde);font-weight:700;font-size:1.0625rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .2s,transform .2s}
+.knopf svg{width:1.1em;height:1.1em;flex:none}
+.knopf:hover{background:var(--dotter)}
+.knopf:active{transform:translateY(1px)}
+.knopf.hell{background:var(--papier);box-shadow:inset 0 0 0 1.5px var(--rinde)}
+.knopf.hell:hover{background:var(--dotter)}
+.knopf.dunkel{background:var(--rinde);color:var(--zelt)}
+.knopfreihe{display:flex;flex-wrap:wrap;gap:12px}
+.textlink{display:inline-flex;align-items:center;gap:.4em;min-height:44px;font-weight:700;text-underline-offset:.2em}
+.textlink svg{width:1.1em;height:1.1em}
+
+/* ---------- Marke ---------- */
+.marke{display:inline-flex;align-items:center;gap:.42em;font-size:28px;line-height:1;color:var(--rinde)}
+.marke-zeichen{height:1.42em;width:auto;aspect-ratio:116/64;flex:none}
+.marke-wort b{display:block;font-stretch:120%;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.marke-wort small{display:block;font-stretch:80%;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.3em;margin-top:.55em;color:var(--wiesn);white-space:nowrap}
+.marke.hell{color:var(--zelt)}.marke.hell small{color:var(--dotter)}
+.strahl{transform-box:fill-box;transform-origin:50% 100%}
+.js .kopf .strahl{animation:strahl .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.15s + var(--i)*.04s)}
+@keyframes strahl{from{opacity:0;stroke-dasharray:0 20}to{opacity:1;stroke-dasharray:20 0}}
+
+/* ---------- Kopf: ruhig, voll, fest ---------- */
+.kopf{position:sticky;top:0;z-index:50;background:var(--zelt);transition:box-shadow .25s}
+.kopf.fest{box-shadow:0 1px 0 var(--linie),0 8px 24px rgba(46,34,24,.06)}
+.kopf-innen{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--kopf);padding-inline:var(--rand);max-width:1560px;margin-inline:auto}
+.kopf-marke{text-decoration:none;flex:none;display:flex;align-items:center;min-height:44px}
+.nav{display:flex;align-items:center;gap:clamp(18px,2.2vw,34px);font-size:1.0625rem;font-weight:600}
+.nav a{text-decoration:none;white-space:nowrap}
+.nav>a:not(.knopf):not(.nav-tel){padding:8px 0;border-bottom:2px solid transparent}
+.nav>a:not(.knopf):not(.nav-tel):hover{border-bottom-color:var(--marille)}
+.nav-tel{display:inline-flex;align-items:center;gap:.4em;font-weight:700;margin-left:clamp(4px,1.5vw,22px)}
+.nav-tel svg{width:1.05em;height:1.05em}
+.nav-knopf{min-height:48px;font-size:1rem;padding:.55em 1.3em}
+.menue{display:none;align-items:center;gap:10px;height:48px;padding:0 6px 0 14px;border:0;background:none;font-weight:700;font-size:1rem;cursor:pointer}
+.menue-striche{position:relative;width:24px;height:2.5px;border-radius:2px;background:var(--rinde);box-shadow:0 8px 0 var(--rinde),0 -8px 0 var(--rinde);order:2;margin-right:6px}
+
+/* ---------- Erster Bildschirm: die Sonnenscheibe ---------- */
+.hero{position:relative;overflow:hidden;--d:clamp(400px,min(82svh,45vw),720px);--links:max(var(--rand),calc((100vw - 1560px)/2 + var(--rand)));min-height:clamp(500px,calc(100svh - var(--kopf)),900px);display:flex;align-items:center;padding:36px 0 44px}
+.hero-foto{position:absolute;width:var(--d);height:var(--d);right:max(calc(var(--rand) + var(--d)*.06),calc((100vw - 1560px)/2 + var(--rand) + var(--d)*.06));top:50%;translate:0 -50%;border-radius:50%;background:var(--farbe,#8a9a5c) var(--vor,none) center/cover;--rw:1;box-shadow:0 0 0 calc(var(--d)*.02*var(--rw)) var(--zelt),0 0 0 calc(var(--d)*.038*var(--rw)) var(--dotter),0 0 0 calc(var(--d)*.058*var(--rw)) var(--zelt),0 0 0 calc(var(--d)*.092*var(--rw)) var(--marille)}
+.hero-foto picture,.hero-foto img{display:block;width:100%;height:100%}
+.hero-foto img{object-fit:cover;border-radius:50%}
+@property --rw{syntax:"<number>";inherits:false;initial-value:1}
+@property --r{syntax:"<number>";inherits:false;initial-value:1}
+.js .hero-foto{animation:ringe .9s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes ringe{from{box-shadow:0 0 0 0 var(--zelt),0 0 0 0 var(--dotter),0 0 0 0 var(--zelt),0 0 0 0 var(--marille)}}
+.hero-text{position:relative;z-index:1;margin-left:var(--links);width:calc(100vw - var(--d)*1.21 - var(--links)*2 - clamp(16px,2.4vw,40px));max-width:760px}
+.hero h1{font-size:min(clamp(2rem,.4rem + 3.3vw,3.8rem),7.4svh);line-height:1.02;font-weight:800;margin-bottom:.5em}
+.hero .fett-zeile{display:block}
+.hero-satz{font-size:1.05em;max-width:31em;margin-bottom:1.5em}
+.aktion{position:absolute;z-index:2;right:max(var(--rand),calc((100vw - 1560px)/2 + var(--rand)));bottom:22px;display:flex;align-items:center;gap:18px;max-width:430px;padding:14px 22px 14px 16px;border-radius:20px;background:var(--papier);box-shadow:0 10px 36px rgba(46,34,24,.2);font-size:1rem;line-height:1.4}
+.aktion p{margin:0}.aktion b{display:block;font-stretch:120%;font-weight:800;font-size:1.06em}
+.aktion-sonne{flex:none;display:grid;place-items:center;width:58px;height:58px;margin:7px;border-radius:50%;background:var(--dotter);box-shadow:0 0 0 7px var(--marille);font-stretch:100%;font-weight:800;font-size:.95rem;white-space:nowrap}
+.aktion[hidden]{display:none}
+
+/* ---------- Drei Arten anzukommen ---------- */
+.wege-abschnitt{padding:clamp(40px,5vw,72px) 0 var(--abstand)}
+.wege{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--rinde);border-radius:22px;overflow:hidden;background:var(--papier)}
+.weg{display:flex;flex-direction:column;gap:6px;padding:clamp(20px,2.4vw,34px);text-decoration:none;border-right:2px solid var(--rinde);transition:background-color .2s}
+.weg:last-child{border-right:0}
+.weg:hover,.weg.gewaehlt{background:var(--dotter)}
+.weg .kennzeile{margin:0 0 .3em;font-size:1rem}
+.weg-titel{font-stretch:120%;font-weight:700;letter-spacing:-.02em;font-size:clamp(1.25rem,1rem + .9vw,1.75rem);line-height:1.12}
+.weg-text{color:var(--borke);font-size:1rem;line-height:1.4}
+.weg:hover .weg-text,.weg.gewaehlt .weg-text,.weg:hover small,.weg.gewaehlt small{color:var(--rinde)}
+.weg-preis{margin-top:auto;padding-top:22px;display:block}
+.weg-preis strong{display:block;font-stretch:120%;font-weight:800;letter-spacing:-.03em;font-size:clamp(2.4rem,1.4rem + 2.6vw,3.9rem);line-height:1}
+.weg-preis strong.klein{font-size:clamp(1.7rem,1.1rem + 1.6vw,2.6rem);padding-block:.25em .12em}
+.weg-preis small{display:block;font-size:1rem;color:var(--borke);margin-top:6px}
+.sonnenpunkte{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px 28px;margin-top:30px;font-weight:600;font-size:1.0625rem;line-height:1.3}
+@media (min-width:1300px){.sonnenpunkte{display:flex;flex-wrap:nowrap;white-space:nowrap}}
+.sonnenpunkte li{display:flex;align-items:center;gap:12px}
+.sonnenpunkte li::before{content:"";flex:none;width:12px;height:12px;margin:5px;border-radius:50%;background:var(--dotter);box-shadow:0 0 0 2px var(--zelt),0 0 0 5px var(--marille)}
+
+/* ---------- Bänder und Bilder ---------- */
+.band{height:min(56vh,34rem);overflow:hidden;background:var(--salbei)}
+.band.hoch{height:min(72vh,46rem)}
+.band.flach{height:min(52vh,32rem)}
+.band picture,.band img{width:100%;height:100%}
+.band img{object-fit:cover}
+.stell .band img{object-position:50% 100%}
+.bild{overflow:hidden;border-radius:10px;background:var(--salbei)}
+.bild img{width:100%}
+.js .auf img{opacity:0;transform:scale(1.03);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .auf.da img{opacity:1;transform:none}
+figcaption{font-size:1rem;color:var(--borke);line-height:1.45;padding-top:10px}
+figcaption a{color:inherit;display:inline-block;padding-block:11px}
+
+/* ---------- Stellplätze ---------- */
+.stell-raster{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(32px,5vw,84px);align-items:stretch;padding-block:clamp(44px,5.5vw,84px) var(--abstand)}
+.stell-kopf,.stell-seite{display:flex;flex-direction:column}
+.stell-kopf .gross{max-width:34em}
+.stell-bild{flex:1;min-height:320px;max-width:620px;margin-top:clamp(20px,2.4vw,36px)}
+.stell-bild picture,.stell-bild img{display:block;width:100%;height:100%}
+.stell-bild img{object-fit:cover;object-position:50% 60%}
+.stell-seite{gap:clamp(24px,2.6vw,40px);justify-content:space-between;padding-top:clamp(0px,3vw,52px)}
+.stell-bild-2{overflow:visible;background:none}
+.stell-bild-2 picture{display:block;overflow:hidden;border-radius:10px}
+.stell-bild-2 img{aspect-ratio:16/8.8;object-fit:cover}
+.punkte li{padding:17px 0;border-top:1.5px solid var(--linie);color:var(--borke)}
+.punkte li:last-child{border-bottom:1.5px solid var(--linie)}
+.punkte b{display:block;font-weight:700;margin-bottom:2px;color:var(--rinde)}
+
+/* ---------- Preise: Ihr Stellplatz von oben ---------- */
+.preise{background:var(--salbei);padding-block:var(--abstand)}
+.preise-kopf{max-width:44em;margin-bottom:clamp(28px,3.5vw,52px)}
+.preise-kopf .mittel{margin-bottom:.5em}
+.preise-kopf p:last-child{margin:0}
+.rechner{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:start}
+.rechner-bild{position:sticky;top:calc(var(--kopf) + 20px)}
+.rechner-bild .klein-text{margin:14px 0 0}
+.zeichnung,.skizze{width:100%;height:auto;border-radius:22px}
+.legende{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;font-weight:600;font-size:1rem;line-height:1.3}
+.legende li{display:flex;align-items:center;gap:9px}
+.legende svg{flex:none;width:18px;height:18px}
+.legende i{flex:none;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--rinde)}
+.legende i.saeule{background:var(--rinde) radial-gradient(circle,var(--dotter) 0 3.5px,transparent 4px)}
+.legende.hell{color:var(--zelt)}
+.legende.hell i{border-color:var(--zelt)}
+.legende i.punkt{border-radius:50%;background:var(--dotter);border-color:var(--dotter)}
+.legende i.haus{background:rgba(243,156,61,.45);border-color:var(--marille)}
+.legende i.bach{height:5px;border:0;border-radius:3px;background:#A9C9D6}
+.z-schrift{font-family:'Mona Sans',sans-serif;font-stretch:75%;font-weight:700;font-size:13px;letter-spacing:2px;fill:var(--rinde)}
+.z-zeltwiese,.z-glamping{display:none}
+[data-modus="zeltwiese"] .z-stellplatz,[data-modus="glamping"] .z-stellplatz,[data-modus="glamping"] .z-leute{display:none}
+[data-modus="zeltwiese"] .z-zeltwiese,[data-modus="glamping"] .z-glamping{display:inline}
+.z-leute>g{opacity:0;transform-box:fill-box;transform-origin:center;scale:.6;transition:opacity .25s,scale .3s cubic-bezier(.2,.9,.3,1.3)}
+.z-leute>g.an{opacity:1;scale:1}
+.reiter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.reiter-k{min-height:48px;padding:0 20px;border:1.5px solid var(--rinde);border-radius:999px;background:transparent;font-stretch:82%;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:1rem;cursor:pointer}
+.reiter-k[aria-pressed="true"]{background:var(--rinde);color:var(--zelt)}
+.schnell{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px;font-size:1rem;color:var(--borke)}
+.schnell span{flex:0 0 100%}
+.schnell button{min-height:44px;padding:0 16px;border:1.5px solid var(--rinde);border-radius:999px;background:var(--papier);font-weight:600;color:var(--rinde);cursor:pointer}
+.schnell button:hover{background:var(--dotter)}
+.zeile{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1.5px solid var(--linie)}
+.zeile-text b{display:block;font-weight:700;line-height:1.3}
+.zeile-text small{display:block;font-size:1rem;color:var(--borke);line-height:1.35}
+.zaehler{display:inline-flex;align-items:center;gap:4px;flex:none}
+.zk{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--rinde);background:var(--papier);font-size:1.5rem;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 2px}
+.zk:hover{background:var(--dotter)}
+.zk:disabled{opacity:.35;cursor:default;background:transparent}
+.zaehler output{min-width:44px;text-align:center;font-stretch:120%;font-weight:800;font-size:1.5rem}
+[data-modus="stellplatz"] .nur-zeltwiese,[data-modus="zeltwiese"] .nur-stellplatz,[data-modus="glamping"] .nur-stellplatz,[data-modus="glamping"] .nur-zeltwiese,.nur-glamping{display:none}
+[data-modus="glamping"] .nur-glamping{display:block}
+[data-modus="glamping"] .legende.nur-glamping{display:flex}
+.rechner-glamping{display:none}
+[data-modus="glamping"] .rechner-rechnen{display:none}
+[data-modus="glamping"] .rechner-glamping{display:block;padding:8px 0 20px}
+.rechner-glamping .kennzeile{margin-bottom:.6em}.rechner-glamping .zahl{margin-bottom:.22em}
+.kette{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px;margin:22px 0 14px;min-height:58px}
+.kette span{text-align:center;font-size:1rem;color:var(--borke);line-height:1.25}
+.kette b{display:block;font-stretch:120%;font-weight:800;font-size:1.75rem;color:var(--rinde);line-height:1.1}
+.kette i{font-style:normal;font-weight:800;font-size:1.6rem;line-height:1.25;color:var(--abendrot)}
+.preise .kette i{color:var(--rinde);opacity:.55}
+.summe{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:8px 26px;padding:18px 24px 20px;border-radius:18px;background:var(--dotter);margin-bottom:18px}
+.summe .kennzeile{display:block;color:var(--rinde);font-size:1rem;margin:0 0 6px}
+.summe-zahl{display:block;font-stretch:120%;font-weight:800;letter-spacing:-.03em;font-size:clamp(2.9rem,1.9rem + 2.8vw,4.4rem);line-height:.95;min-width:5.2ch;white-space:nowrap}
+.summe p{margin:0;font-size:1rem;line-height:1.4}
+.summe-zahl{transform-origin:0 80%}
+.summe-zahl.puls{animation:puls .32s cubic-bezier(.3,.7,.3,1)}
+@keyframes puls{40%{transform:scale(1.05)}}
+.hinweis{font-size:1rem;color:var(--rinde);border-left:5px solid var(--marille);padding:2px 0 2px 16px;margin:0 0 14px}
+.preiszettel{margin-top:clamp(36px,4.5vw,64px);background:var(--papier);border-radius:24px;box-shadow:0 1px 0 rgba(46,34,24,.12)}
+.preiszettel summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 20px;padding:clamp(18px,2.2vw,28px) clamp(20px,3vw,40px);cursor:pointer;list-style:none;border-radius:24px}
+.preiszettel summary::-webkit-details-marker{display:none}
+.preiszettel summary .kennzeile{margin:0;grid-column:1}
+.preiszettel summary b{grid-column:1;font-stretch:120%;font-weight:700;letter-spacing:-.02em;font-size:clamp(1.25rem,1rem + .8vw,1.7rem);line-height:1.15}
+.preiszettel summary svg{grid-column:2;grid-row:1/3;width:28px;height:28px;rotate:90deg;transition:rotate .25s}
+.preiszettel[open] summary svg{rotate:-90deg}
+.preiszettel>.tabellen,.preiszettel>.klein-text{padding-inline:clamp(20px,3vw,40px)}
+.preiszettel>.klein-text{padding-bottom:clamp(18px,2.2vw,28px);margin:0}
+.tabellen{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,64px);align-items:start;padding:6px 0 18px}
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;font-stretch:120%;font-weight:700;font-size:1.2em;padding-bottom:8px}
+caption small{display:block;font-stretch:100%;font-weight:400;font-size:1rem;color:var(--borke)}
+th,td{padding:11px 0;border-top:1px solid var(--linie);text-align:left;font-weight:400;vertical-align:top}
+td{text-align:right;white-space:nowrap;font-weight:700;padding-left:16px}
+
+/* ---------- Sanitär ---------- */
+.sanitaer{padding-block:var(--abstand)}
+.sani-kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,84px);align-items:end;margin-bottom:clamp(28px,3.5vw,52px)}
+.sani-kopf p{margin:0}
+.sani-bilder{display:grid;grid-template-columns:2fr 1fr;gap:clamp(12px,1.6vw,24px)}
+.sani-gross img{aspect-ratio:3/2;object-fit:cover;height:100%}
+.sani-klein img{aspect-ratio:3/4;object-fit:cover;height:100%}
+.sani-fakten{display:none}
+
+/* ---------- Glamping ---------- */
+.glamping{padding-bottom:var(--abstand);border-top:1.5px solid var(--linie)}
+.glamping-gross{margin-bottom:clamp(28px,3.5vw,52px)}
+.glamping-gross img{aspect-ratio:16/8.4;object-fit:cover;object-position:50% 45%}
+.glamping-kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(24px,4vw,64px);padding-top:var(--abstand);margin-bottom:clamp(28px,3.5vw,52px)}
+.glamping-kopf .laut{max-width:11.5em}
+.glamping-preis{flex:none;text-align:right}
+.glamping-preis p:last-child{margin:.4em 0 0;font-weight:600}
+.glamping-raster{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,84px);align-items:start}
+.glamping-text>p{max-width:36em}
+.gut-zu-wissen{border-left:5px solid var(--marille);padding:4px 0 4px 20px;margin-block:1.4em 1.6em}
+.glamping-hoch img{aspect-ratio:3/3.7;object-fit:cover}
+.lodges{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,36px);margin-top:clamp(40px,5vw,80px)}
+.lodge img{aspect-ratio:5/4.6;object-fit:cover}
+.lodge h3{margin:18px 0 .35em}
+.lodge p{margin:0;max-width:26em}
+
+/* ---------- Gruppen ---------- */
+.gruppen{background:var(--rinde);color:var(--zelt);padding-block:var(--abstand)}
+.gruppen .kennzeile{color:var(--dotter)}
+.gruppen-raster{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,84px);align-items:start}
+.gruppen .laut{margin-bottom:.5em}
+.gruppen-text{position:sticky;top:calc(var(--kopf) + 28px)}
+.gruppen a{display:inline-block;padding-block:10px;font-weight:700;white-space:nowrap}
+.runde-bild{margin:0 0 20px;padding:16px 16px 14px;border-radius:18px;background:var(--rinde);color:var(--zelt)}
+.runde-bild figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:0;margin-bottom:10px;color:var(--zelt)}
+.runde-bild figcaption .kennzeile{color:var(--dotter);margin:0}
+.runde-zahl{font-weight:700;font-size:1rem}
+.runde{width:100%;height:auto;display:block}
+.g-wo{opacity:.25;transition:opacity .35s}
+.g-p{opacity:0;transition:opacity .35s}
+.g-wo.an,.g-p.an{opacity:1}
+.runde-bild .legende{font-size:1rem;gap:6px 18px;margin-top:10px}
+.gruppen-unten{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:clamp(28px,3.5vw,52px)}
+.gruppen-unten p{max-width:30em}
+.scheibe.gross{width:clamp(190px,16vw,260px);height:auto;margin:30px 22px 30px 34px;margin:30px;box-shadow:0 0 0 8px var(--rinde),0 0 0 15px var(--dotter),0 0 0 23px var(--rinde),0 0 0 36px var(--marille)}
+.zettel{background:var(--papier);color:var(--rinde);border-radius:24px;padding:clamp(22px,3vw,40px)}
+.zettel h3{margin-bottom:.9em}
+.zettel fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+.zettel legend,.zettel .kennzeile{color:var(--wiesn);font-size:1rem;margin:0 0 9px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;padding:0 17px;border:1.5px solid var(--rinde);border-radius:999px;background:transparent;font-weight:600;font-size:1.0625rem;cursor:pointer;transition:background-color .15s}
+.chip:hover{background:var(--salbei)}
+.chip[aria-pressed="true"]{background:var(--rinde);color:var(--zelt)}
+.zettel-zeile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:end;margin:4px 0 22px}
+.zettel-wann input{text-overflow:ellipsis}
+.zettel-personen .kennzeile,.zettel-wann .kennzeile{display:block}
+.zettel-wann input{width:100%}
+.zettel .klein-text{margin:14px 0 0}
+
+/* ---------- Formularfelder ---------- */
+input[type=text],input[type=date],input[type=number],select,textarea{display:block;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--rinde);border-radius:12px;background:#fff;font-size:1.0625rem;line-height:1.3}
+textarea{resize:vertical;min-height:96px}
+::placeholder{color:#7A6C5E;opacity:1}
+
+/* ---------- Am Platz und Umgebung ---------- */
+.platz{padding-top:var(--abstand)}
+.platz .mittel{margin-bottom:clamp(28px,3.5vw,52px)}
+.scheiben{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.5vw,56px)}
+.scheiben li{display:flex;flex-direction:column;gap:14px}
+.scheiben p{margin:0;max-width:20em}
+.scheibe{display:block;width:clamp(170px,19.5vw,280px);height:auto;aspect-ratio:1;margin:30px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 7px var(--zelt),0 0 0 13px var(--dotter),0 0 0 20px var(--zelt),0 0 0 30px var(--marille);background:var(--salbei)}
+.scheibe picture{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}
+.scheibe img{width:100%;height:100%;object-fit:cover}
+.platz-zeilen{margin:clamp(32px,4vw,56px) 0 clamp(44px,5.5vw,84px);padding-top:22px;border-top:1.5px solid var(--linie);max-width:52em}
+.tal{height:auto;background:none}
+.tal picture{display:block;height:min(52vh,32rem)}
+.tal figcaption{width:min(100% - 2*var(--rand),1240px);margin-inline:auto}
+.umgebung{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,3.5vw,56px);padding-block:clamp(40px,5vw,72px) var(--abstand);align-items:start}
+.umgebung h3{margin-bottom:.6em}
+.umgebung-bild img{aspect-ratio:4/3;object-fit:cover}
+.umgebung-bild{overflow:visible;background:none}.umgebung-bild picture{display:block;overflow:hidden;border-radius:10px}
+
+/* ---------- Anreise und Anfrage ---------- */
+.anreise{padding-bottom:var(--abstand)}
+.anreise-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,84px);align-items:start;border-top:1.5px solid var(--rinde);padding-top:clamp(44px,5.5vw,84px)}
+.anreise .mittel{margin-bottom:.7em}
+.skizze{margin-bottom:14px}
+.skizze-legende{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;counter-reset:nr;font-size:1rem;font-weight:600;line-height:1.3}
+.skizze-legende li{counter-increment:nr;display:flex;align-items:center;gap:8px}
+.skizze-legende li::before{content:counter(nr);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--rinde);color:var(--zelt);font-weight:800;font-size:.875rem}
+.schmal-liste{margin-bottom:22px}
+.anfrage{background:var(--papier);border-radius:24px;padding:clamp(22px,3.2vw,44px);scroll-margin-top:calc(var(--kopf) + 16px)}
+.grosse-tel{display:inline-flex;align-items:center;min-height:48px;gap:.4em;font-stretch:120%;font-weight:800;letter-spacing:-.02em;font-size:clamp(1.6rem,1.2rem + 1.4vw,2.4rem);line-height:1.1;text-decoration:none;margin:4px 0 26px;white-space:nowrap}
+.grosse-tel svg{width:.8em;height:.8em;flex:none}
+.grosse-tel:hover{text-decoration:underline;text-underline-offset:.15em}
+#anfrage-form{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.feld-reihe>label{min-width:0}
+input,select,textarea{min-width:0;max-width:100%}
+#anfrage-form label{display:block;font-weight:700;font-size:1rem}
+#anfrage-form label small{font-weight:400;color:var(--borke);font-size:1rem}
+#anfrage-form label>*:not(small){margin-top:6px;font-weight:400}
+.feld-reihe{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feld-reihe.drei{grid-template-columns:repeat(3,1fr)}
+#anfrage-form .knopf{justify-self:start;margin-top:6px}
+#anfrage-form .klein-text{margin:0}
+
+/* ---------- Schlussbild mit Sonnenringen ---------- */
+.schluss{position:relative;overflow:hidden;background:var(--zelt)}
+.schluss-foto{height:min(72vh,44rem)}
+.schluss-foto picture,.schluss-foto img{width:100%;height:100%}
+.schluss-foto img{object-fit:cover;object-position:60% 100%}
+.schluss-bogen{position:relative;z-index:1;margin-top:calc(-1*clamp(8px,1vw,16px));padding:clamp(52px,6vw,96px) var(--rand) clamp(52px,6vw,92px);text-align:center}
+.schluss-bogen::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:max(2400px,330vw);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:var(--zelt);--r:1;box-shadow:0 0 0 calc(var(--r)*clamp(8px,1.1vw,18px)) var(--dotter),0 0 0 calc(var(--r)*clamp(16px,2.2vw,36px)) var(--zelt),0 0 0 calc(var(--r)*clamp(30px,4.2vw,68px)) var(--marille);transition:--r 1.4s cubic-bezier(.2,.7,.2,1)}
+.js .schluss-bogen:not(.da)::before{--r:0}
+@keyframes ringweit{to{--rw:1.32}}
+@keyframes ringauf{from{--r:0}to{--r:1}}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    @media (min-width:900px){.js .hero-foto{animation:ringe .9s cubic-bezier(.2,.7,.2,1) backwards,ringweit linear both;animation-timeline:auto,scroll(root);animation-range:normal,0px 460px}}
+    .js .schluss-bogen::before{transition:none;animation:ringauf linear both;animation-timeline:view();animation-range:entry 0% entry 26%}
+  }
+}
+.schluss-satz{font-stretch:120%;font-weight:800;letter-spacing:-.022em;font-size:clamp(2rem,1.3rem + 2.9vw,4rem);line-height:1.02;margin:0 auto .5em;max-width:11em;text-wrap:balance}
+.schluss-name{font-stretch:82%;font-weight:700;letter-spacing:.07em;font-size:1.0625rem;text-transform:uppercase;color:var(--wiesn);margin:0}
+
+/* ---------- Fuß ---------- */
+.fuss{background:var(--rinde);color:var(--zelt);padding:clamp(40px,5vw,72px) 0 28px;font-size:1.0625rem}
+.fuss a{text-underline-offset:.2em;display:inline-block;padding-block:10px;line-height:1.5}
+.fuss-spaeter{color:#D9CFBC;line-height:2.2}
+.fuss-raster{display:grid;grid-template-columns:1.3fr 1fr 1.2fr .8fr;gap:clamp(24px,4vw,56px);align-items:start}
+.fuss address{font-style:normal}
+.fuss p{margin:0}
+.fuss-unten{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:clamp(32px,4vw,56px);padding-top:20px;border-top:1px solid rgba(248,241,226,.25);font-size:1rem;color:#D9CFBC}
+
+.leiste{display:none}
+
+/* ---------- Mittlere Breiten ---------- */
+@media (max-width:1180px){
+  .menue{display:inline-flex}
+  .nav{position:fixed;inset:var(--kopf) 0 auto 0;z-index:49;flex-direction:column;align-items:stretch;gap:0;padding:6px var(--rand) 24px;background:var(--zelt);box-shadow:0 18px 30px rgba(46,34,24,.16);font-size:1.25rem;max-height:calc(100dvh - var(--kopf));overflow:auto;display:none}
+  .nav.offen{display:flex}
+  .nav>a:not(.knopf):not(.nav-tel){padding:15px 0;border-bottom:1.5px solid var(--linie)}
+  .nav-tel{margin:18px 0 14px;font-size:1.3rem}
+  .nav-knopf{min-height:56px;font-size:1.125rem}
+}
+@media (min-width:900px) and (max-width:1250px){.gruppen-unten{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:900px) and (max-height:700px){
+  .hero-satz-2{display:none}
+  .hero{padding-block:20px 24px}
+  .aktion{bottom:16px;max-width:380px;font-size:.9375rem;padding-block:8px}
+  .aktion-sonne{width:48px;height:48px;box-shadow:0 0 0 6px var(--marille);font-size:.85rem}
+}
+
+/* ---------- Handy und Hochformat-Tablet ---------- */
+@media (max-width:899px){
+  :root{--kopf:62px}
+  body{padding-bottom:78px}
+  .marke{font-size:22px}
+  .hero{display:block;min-height:0;padding:0;overflow:hidden}
+  .hero-foto{position:relative;right:auto;left:auto;top:auto;translate:none;background:var(--farbe-h,#8a9a5c) var(--vor-h,none) center/cover;width:100%;height:min(50svh,104vw);min-height:300px;border-radius:0 0 50% 50%/0 0 15% 15%;overflow:visible;margin-bottom:34px;animation:none!important;box-shadow:0 0 0 6px var(--zelt),0 0 0 13px var(--dotter),0 0 0 19px var(--zelt),0 0 0 30px var(--marille)}
+  .hero-foto img{border-radius:0 0 50% 50%/0 0 15% 15%;object-position:62% 60%}
+  .hero-text{display:block;width:auto;max-width:none;margin:0}
+  .hero-kopf{padding:22px var(--rand) 0}
+  .hero-kopf .kennzeile{margin-bottom:.7em}
+  .hero h1{font-size:clamp(1.85rem,.9rem + 4.4vw,3rem);line-height:1.04;margin:0}
+  .hero-unter{padding:14px var(--rand) 0}
+  .hero-satz{margin-bottom:1.1em}
+  .hero-satz-2{display:none}
+  .hero .fett-zeile{display:inline}
+  .hero .knopfreihe{display:none}
+  .hero-satz{margin-bottom:0}
+  .aktion{position:static;max-width:none;margin:18px var(--rand) 0;box-shadow:inset 0 0 0 1.5px var(--linie);gap:12px;padding:10px 16px 10px 10px}
+  .aktion-sonne{width:46px;height:46px;box-shadow:0 0 0 5px var(--marille);font-size:.8125rem}
+  .wege{grid-template-columns:1fr}
+  .weg{border-right:0;border-bottom:2px solid var(--rinde)}
+  .weg:last-child{border-bottom:0}
+  .weg-preis{padding-top:12px;margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+  .weg-preis small{margin:0}
+  .sonnenpunkte{grid-template-columns:1fr;gap:12px;margin-top:24px}
+  .weg-preis small,.weg-text{font-size:1rem}
+  .band,.band.hoch,.band.flach{height:auto}
+  .band picture,.band img{height:auto}
+  .tal picture{height:auto}
+  .gruppen-text{position:static}
+  .stell-raster,.rechner,.glamping-raster,.gruppen-raster,.anreise-raster,.gruppen-unten{grid-template-columns:minmax(0,1fr)}
+  .scheibe.gross{width:230px;margin:26px auto;box-shadow:0 0 0 6px var(--rinde),0 0 0 11px var(--dotter),0 0 0 17px var(--rinde),0 0 0 26px var(--marille)}
+  .stell-bild,.stell-bild-2{margin-inline:calc(-1*var(--rand));border-radius:0;max-width:none}
+  .stell-bild{min-height:0}.stell-bild img{aspect-ratio:4/3;height:auto}
+  .stell-bild-2 picture{border-radius:0}.stell-bild-2 figcaption{padding-inline:var(--rand)}
+  .rechner-bild{position:static;margin-inline:calc(-1*var(--rand))}
+  .rechner-bild .klein-text,.rechner-bild .legende{padding-inline:var(--rand)}
+  .zeichnung{border-radius:0}
+  .tabellen{grid-template-columns:1fr}
+  .sani-kopf{grid-template-columns:minmax(0,1fr);gap:16px}
+  .sani-bilder{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+  .sani-gross{grid-column:1/-1;margin-inline:calc(-1*var(--rand));border-radius:0}
+  .sani-klein img{aspect-ratio:3/4}
+  .sani-fakten{display:grid;gap:0;font-weight:700;line-height:1.3}
+  .sani-fakten li{padding:12px 0;border-bottom:1.5px solid var(--linie)}
+  .sani-fakten li:first-child{border-top:1.5px solid var(--linie)}
+  .glamping-kopf{flex-direction:column;align-items:flex-start;gap:22px}
+  .glamping-preis{text-align:left}
+  .glamping-hoch,.glamping-gross{margin-inline:calc(-1*var(--rand));border-radius:0}
+  .glamping-gross img{aspect-ratio:4/5;object-position:50% 40%}
+  .glamping-hoch img{aspect-ratio:3/3.6}
+  .lodge img{aspect-ratio:4/5}
+  .lodge h3{font-size:1.15rem;margin-top:12px}
+  .zettel-zeile{grid-template-columns:1fr}
+  .zettel .knopf{width:100%}
+  .scheiben{grid-template-columns:1fr;gap:6px}
+  .scheiben li{flex-direction:row;align-items:center;gap:20px}
+  .platz .scheibe{width:112px;margin:16px;flex:none;box-shadow:0 0 0 4px var(--zelt),0 0 0 8px var(--dotter),0 0 0 12px var(--zelt),0 0 0 16px var(--marille)}
+  .umgebung{grid-template-columns:minmax(0,1fr)}
+  .umgebung-bild{margin-inline:calc(-1*var(--rand))}
+  .umgebung-bild picture{border-radius:0}.umgebung-bild figcaption{padding-inline:var(--rand)}
+  .anfrage{margin-inline:calc(-1*var(--rand) + 8px);border-radius:20px}
+  .schluss-foto{height:auto}
+  .schluss-foto picture,.schluss-foto img{height:auto}
+  .schluss-bogen::before{width:max(1100px,330vw)}
+  .schluss-foto img{object-position:50% 100%}
+  .fuss-raster{grid-template-columns:1fr 1fr}
+  .leiste{position:fixed;z-index:60;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.25fr 1fr;gap:10px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:var(--zelt);box-shadow:0 -1px 0 var(--linie),0 -10px 24px rgba(46,34,24,.08)}
+  .leiste .knopf{min-height:52px;padding-inline:.6em;font-size:1.0625rem}
+}
+@media (max-width:899px) and (max-height:700px){
+  .hero-foto{height:40svh;min-height:230px;margin-bottom:30px}
+  .hero-kopf{padding-top:16px}
+}
+@media (max-width:560px){
+  .lodges{grid-template-columns:1fr 1fr}
+  .feld-reihe.drei{grid-template-columns:repeat(3,1fr);gap:10px}
+  .fuss-raster{grid-template-columns:1fr}
+  .kennzeile{font-size:1rem}
+  .menue-wort{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .summe{grid-template-columns:1fr}
+  .zeile{gap:10px}
+  .chip{font-size:1rem;padding:0 14px}
+}
+@media (max-width:359px){
+  .ab360{display:none}
+  .hero h1{font-size:1.6rem}
+  .hero-foto{height:36svh;min-height:200px}
+  .marke{font-size:19px}
+  .zk{width:44px;height:44px}
+  .zaehler output{min-width:34px}
+}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .auf img{opacity:1;transform:none}
+  .z-leute>g{scale:1}
+}
